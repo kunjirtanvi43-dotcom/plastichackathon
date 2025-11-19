@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Ngo: Transforming Plastic Waste</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body { margin: 0; font-family: "Poppins", sans-serif; background: #f5f7ff; }
+
+        .navbar {
+            background: #4059d4;
+            padding: 15px;
+            text-align: center;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+        }
+        .navbar a:hover { text-decoration: underline; }
+
+        .title-section { padding: 60px 20px; text-align: center; }
+        .title-section h1 { font-size: 45px; color: #4059d4; }
+
+        .image-container { text-align: center; }
+        .image-container img {
+            width: 50%;
+            max-width: 500px;
+            border-radius: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #4059d4;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="pg2.html">Types of Plastic</a>
+        <a href="pg3.html">Submit Info</a>
+        <a href="pg4.html">Plastic → Infrastructure</a>
+    </div>
+
+    <div class="title-section">
+        <h1>Transforming Plastic Waste into Sustainable Urban Infrastructure</h1>
+        <hr>
+        <p><strike> say no to plastic waste</strike>     <b><i>say yes to Sustainable Urban Infrastructure</i></b></p>
+    </div>
+
+    <div class="image-container">
+        <img src="C:\Users\Tanvi kunjir\OneDrive\Pictures\urban.png" alt="Urban Image">
+    </div>
+<hr>
+    <div style="text-align: center;">
+        <a class="btn" href="pg2.html">Start Learning →</a>
+    </div>
+    <script>
+        const http = require('http');
+const querystring = require('querystring');
+
+// 🔄 Decode URL-encoded input (handles %20 and +)
+function urlDecode(encoded) {
+  return decodeURIComponent(encoded.replace(/\+/g, ' '));
+}
+
+// 🏗️ Map plastic type to infrastructure use
+function getInfrastructureUse(plasticType) {
+  switch (plasticType) {
+    case 'PET': return 'Used in eco-bricks and modular housing panels.';
+    case 'HDPE': return 'Used for drainage pipes & outdoor furniture.';
+    case 'PVC': return 'Used in water supply systems and conduits.';
+    case 'LDPE': return 'Used in flexible roads and paving tiles.';
+    case 'PP': return 'Used in railway sleepers & street furniture.';
+    case 'PS': return 'Used in insulation boards and filler blocks.';
+    default: return 'No information available for this type.';
+  }
+}
+
+// 🌐 Create HTTP server
+http.createServer((req, res) => {
+  if (req.method === 'POST') {
+    let body = '';
+
+    req.on('data', chunk => { body += chunk.toString(); });
+    req.on('end', () => {
+      const postData = querystring.parse(body);
+      const plasticTypeRaw = postData.plasticType || '';
+      const plasticType = urlDecode(plasticTypeRaw);
+      const result = getInfrastructureUse(plasticType);
+
+      // 🖥️ HTML response
+      res.writeHead(200, { 'Content-Type': 'text/html' });
+      res.end(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Plastic Info</title>
+          <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+        </head>
+        <body style="font-family:Poppins; text-align:center; background:#f5f7ff;">
+          <h2>Plastic Type: ${plasticType}</h2>
+          <p style="font-size:20px; color:#2a7f2e;">${result}</p>
+          <br><a href="pg4.html">Go Back</a>
+        </body>
+        </html>
+      `);
+    });
+  } else {
+    res.writeHead(405, { 'Content-Type': 'text/plain' });
+    res.end('Method Not Allowed');
+  }
+}).listen(8080, () => {
+  console.log('✅ Server running at http://localhost:8080');
+});
+    </script>
+
+</body>
+</html>

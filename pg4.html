@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plastic Uses Finder</title>
+
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        label { display: block; margin-top: 20px; }
+        input, select, button { padding: 5px; margin-top: 5px; }
+        .result { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<h1>Plastic Uses Finder</h1>
+<hr>
+<!-- Input fields -->
+<label for="name"><b>Enter Your Name:</label></b>
+<input type="text" id="name" placeholder="Your name">
+
+<label for="location"><b>Enter Your Location:</label></b>
+<input type="text" id="location" placeholder="Your location">
+
+<label for="number"><b>enter youre number </label></b>
+<input type="text" id="number" placeholder="Your number">
+<label for="plasticType"><b>Select Type of Plastic:</label></b>
+<select id="plasticType">
+    <option value="">--Select--</option>
+    <option value="PET">PET (Polyethylene Terephthalate)</option>
+    <option value="HDPE">HDPE (High-Density Polyethylene)</option>
+    <option value="PVC">PVC (Polyvinyl Chloride)</option>
+    <option value="LDPE">LDPE (Low-Density Polyethylene)</option>
+    <option value="PP">PP (Polypropylene)</option>
+    <option value="PS">PS (Polystyrene)</option>
+</select>
+
+<br><br>
+<button onclick="showUses()">Show Uses</button>
+
+<!-- Output -->
+<div class="result" id="output"></div>
+ 
+
+
+<script>
+// Mapping of plastic types to their uses
+const plasticUses = {
+    PET: "Used for water bottles, soft drink bottles, and food packaging.PET plastic is used to make bottles, food containers, and packaging due to its clarity and strength. "
+
+,
+    HDPE: "- can be used in water & Sewage Pipes.gas distribution pipelines",
+    PVC: "Used for plumbing pipes, window frames, and cable insulation.",
+    LDPE: "LDPE (Low-Density Polyethylene) is widely used for flexible, moisture-resistant, and lightweight applications across packaging, agriculture, construction, and medical sectors.",
+    PP: "Used for making roads and pavements being used to create durable, water-resistant roads and pavements, offering a sustainable alternative to traditional materials.",
+    PS: "Used for boundary wallsBoundary walls play a crucial role in urban and rural infrastructure, offering security, privacy, demarcation, and aesthetic value. "
+};
+
+// Function to display uses
+function showUses() {
+    const name = document.getElementById("name").value.trim();
+    const location = document.getElementById("location").value.trim();
+    const type = document.getElementById("plasticType").value;
+    const number = document.getElementById("number").value.trim();
+    // Input validation
+    if (!name || !location || !type) {
+        document.getElementById("output").innerHTML = "⚠ Please fill all fields.";
+        document.getElementById("output").style.color = "red";
+        return;
+    }
+
+    // Display result
+    const uses = plasticUses[type];
+    document.getElementById("output").style.color = "black";
+    document.getElementById("output").innerHTML = 
+        `Hello <b>${name}</b> youre waste wold be collected from  <b>${location}</b>!<br>
+        of The plastic type  <b>${type}</b> which is commonly used for: <b>${uses}</b>  youre number<b>${number}</b> would be contacted soon for further details!!`;
+}
+
+</script>
+<hr>
+
+
+
+
+
+
+
+<center>
+<h1><b>Measures to Reduce Plastic Waste</b></h1>
+<hr>
+  <p>Here are some effective ways to reduce plastic usage and promote sustainability:</p>
+
+  <i>
+    ✅ Support products made from recycled or biodegradable materials.<BR>
+
+    ✅ Use reusable bags, bottles, and containers instead of single-use plastics.<BR>
+
+    ✅ Participate in local recycling programs and segregate waste properly.</BR>
+
+    ✅ Avoid plastic packaging by choosing bulk or unpackaged items.<BR>
+
+    ✅ Educate others about the environmental impact of plastic pollution.<BR>
+
+    ✅ Encourage businesses to adopt
+    </i>  </center>
+    <hr>
+</body>
+</html>
